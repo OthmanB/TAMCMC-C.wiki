@@ -1,0 +1,17 @@
+# TAMCMC-C: Tempered Adaptive Markov Chain Monte-Carlo algorithm in C/C++.
+
+## Goal of TAMCMC-C
+
+TAMCMC-C is a made of:
+    1. a core code that handles any kind of Bayesian MCMC fitting based on an adaptive markovian sampler proposed by Atchade 2005. 
+    2. a module that has for purpose to fit asteroseismic power spectra.
+
+This Wiki will not go through the details of the part 1. Instead it is intended to understand how to use the fitting module.
+
+We will review the following:
+
+1. How to setup the compiler and compile the program
+2. How to perform the initial setup of the MCMC process and handling input/outputs for the default configuration
+3. Description of the object-specific model and data file structure (*.data and *.model)
+4. Description of the data and model processor, based on the config_preset.cfg file
+5. Understanding the outputs and how to interact with them
