@@ -30,6 +30,6 @@ make
 ```
 
 3. If you want to add options for the compilation, do it at cmake execution. Here is the list of available options:
-* ```BUILD_ON_DALMA=ON  (Default is OFF)``` Build with options optimized to for g++ compilation on NYU Supercomputer
-* ```WITH_GSL=OFF   (Default is ON)``` Build without graphical outputs. 
-* ```WITH_OPENMP=OFF (Default is ON)``` Build without OpenMP.
+* ```-BUILD_ON_DALMA=ON  (Default is OFF)``` Build with options optimized to for g++ compilation on NYU Supercomputer
+* ```-WITH_GSL=OFF   (Default is ON)``` Build without graphical outputs. 
+* ```-WITH_OPENMP=OFF (Default is ON)``` Build without OpenMP.
