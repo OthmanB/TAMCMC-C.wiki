@@ -1,4 +1,4 @@
-# Compiling
+# Instruction for compiling and building the main program and the tools
 
 This page is intended to briefly explain how to compile the program. It will go through the few options available to you to perform the compilation in 'light' environments.
 
@@ -19,15 +19,17 @@ Depending on which machine you perform the compilation, you may encounter requir
   * Any Mac computer with an up-to-date Xcode suite. The compilation is then made using Clang. Note that Clang **does not support** OpenMP so that program run on a single CPU.
 
 ### Compilation instructions
-Download in the directory of your choice the program. For example using git: 
-> git clone https://github.com/OthmanB/TAMCMC-C.git
+1. Download in the directory of your choice the program. For example using git: ```git clone https://github.com/OthmanB/TAMCMC-C.git```
 
-> mkdir build
+2. From the main directory of the program, create a 'build' directory, in which you perform the compilation using cmake:
+```
+mkdir build
+cd build
+cmake ..
+make
+```
 
-> cd build
-
-> cmake ..
-
-> make
-
-Some options exists to deactivate functions (eg. GSL and/or OpenMP)
+3. If you want to add options for the compilation, do it at cmake execution. Here is the list of available options:
+* ```BUILD_ON_DALMA=ON  (Default is OFF)``` Build with options optimized to for g++ compilation on NYU Supercomputer
+* ```WITH_GSL=OFF   (Default is ON)``` Build without graphical outputs. 
+* ```WITH_OPENMP=OFF (Default is ON)``` Build without OpenMP.
