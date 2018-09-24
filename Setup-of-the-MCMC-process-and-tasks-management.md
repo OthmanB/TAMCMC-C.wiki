@@ -8,8 +8,8 @@ Three configuration files should be setup. These are given with their relative p
    * **Config/default/errors_default.cfg**: Provides initial uncertainties values for each parameters. This is used to construct the initial covariance matrixes for the MCMC sampling process.
    * **Config/config_presets.cfg**: This is the master configuration file. It manages the MCMC sampling tasks.
 
-## [Purpose and setup of config_default.cfg](https://github.com/OthmanB/TAMCMC-C/wiki/Purpose-and-setup-of-config_default.cfg)
+### [Purpose and setup of config_default.cfg](https://github.com/OthmanB/TAMCMC-C/wiki/Purpose-and-setup-of-config_default.cfg)
 
-## [Purpose and setup of errors_default.cfg](https://github.com/OthmanB/TAMCMC-C/wiki/Purpose-and-Setup-of-errors_default.cfg)
+### [Purpose and setup of errors_default.cfg](https://github.com/OthmanB/TAMCMC-C/wiki/Purpose-and-Setup-of-errors_default.cfg)
 
 ## [Purpose and setup of config_presets.cfg](https://github.com/OthmanB/TAMCMC-C/wiki/Purpose-and-Setup-of-the-config_presets.cfg)
