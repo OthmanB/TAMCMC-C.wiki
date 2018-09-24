@@ -14,13 +14,28 @@ Three configuration files should be setup. These are given with their relative p
 
 In principle this file can be directly used for performing the MCMC analysis. But due to the intricacies of the parameters listed in the file, we will see that the normal user should only change some options and always use the config_presets instead for most options related to the output handling. This in order to avoid conflicting setup of the configuration variables.
 
-An example of this file is given here. Please review it before reading what follows. The **config_default.cfg** file is divided in sections. There is also a basic syntax for handling comments and input/outputs. The structure of the file allows for comments.
+An example of this file is given [here](https://github.com/OthmanB/TAMCMC-C/wiki/Example:-config_default.cfg). Please review it before reading what follows. The **config_default.cfg** file is divided in sections. There is also a basic syntax for handling comments and input/outputs. The structure of the file allows for comments.
 
 The syntax is as follows:
 * Comment a line: A commented line should begin by ```#```
 * End of a line: Every line should end by ```;```
-* Sections: Each beginning of a section is indicated using the ```!``` symbol
-* Variables: The name of the variable must be followed by the ```=``` symbol to define the value of the variable. Blank values are allowed
+* Sections: Each beginning of a section is indicated using the ```!``` symbol. The label name of the section must end by a ```:```
+* Variables: The name of the variable (or keyword) must be followed by the ```=``` symbol to define the value of the variable. Blank values are allowed
 * End of file: The end of the file is indicated by the ```/END;``` keyword
+
+*Note that unrecognized keywords will cause the program to stop**
+
+Lets review section by section the content and purpose of each lines
+
+_**MALA** Section_
+
+_**Modeling** Section_
+
+_**Data** Section_
+
+_**Outputs** Section_
+
+_**Diagnostics** Section_
+
 
 
