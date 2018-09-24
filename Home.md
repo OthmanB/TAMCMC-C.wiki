@@ -3,7 +3,7 @@
 ## Goal of TAMCMC-C
 
 TAMCMC-C is a made of:
-    1. a core code that handles any kind of Bayesian MCMC fitting based on an adaptive markovian sampler proposed by Atchade 2005. 
+    1. a core code that handles any kind of Bayesian MCMC fitting based on an adaptive markovian sampler proposed by [Atchade Y., 2005](https://pdfs.semanticscholar.org/0f0c/30a5bb83291007915f5b23614d0be62cd304.pdf). 
     2. a module that has for purpose to fit asteroseismic power spectra.
 
 This Wiki will not go through the details of the part 1. Instead it is intended to understand how to use the fitting module.
