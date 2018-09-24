@@ -12,4 +12,4 @@ Three configuration files should be setup. These are given with their relative p
 
 ### [Purpose and setup of errors_default.cfg](https://github.com/OthmanB/TAMCMC-C/wiki/Purpose-and-Setup-of-errors_default.cfg)
 
-## [Purpose and setup of config_presets.cfg](https://github.com/OthmanB/TAMCMC-C/wiki/Purpose-and-Setup-of-the-config_presets.cfg)
+### [Purpose and setup of config_presets.cfg](https://github.com/OthmanB/TAMCMC-C/wiki/Purpose-and-Setup-of-the-config_presets.cfg)
