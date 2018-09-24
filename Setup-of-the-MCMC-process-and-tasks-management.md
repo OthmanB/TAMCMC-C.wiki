@@ -78,7 +78,32 @@ This variable controls whether we sample randomly over a grid (fixed precision d
 **Keep the value as above.**
 ***
 
-_**Modeling** Section_
+### _**Modeling** Section_
+This section is used to specify how the program deals with the noise model, the fitted model and the priors. **It is certainly one of the most important section that the user has to edit in this setup file.**
+***
+	prior_fct_name=io_ms_Global; 
+
+This defines the name of the function that contains the methods to generate the inputs and outputs for your model. If you use the **dev-mixedmodes version**, two options are available for power spectrum fitting:
+
+* ```io_ms_Global```: A suite of models with basic assumptions/priors suitable for Main sequence stars. For example, the Width of all modes of degree l>0 is interpolated using widths from l=0. Also, the number of radial order of each degree must be the same.  
+
+* ```io_evolved_Global```: Models with relaxed assumptions on l=1 modes in order to handle l=1 mixed modes. Typically, l=1 mode parameters are all free. Also even when a smoothness on the frequencies is requested (see the section that explains the structure of a .model file), this is not applied on l=1 modes, but only l=0,2,3 modes. A comprehensive description of the assumptions is not planned at the moment. For further information, you will need to look at the code in io_evolved_global.cpp, models.cpp and prior_calc.cpp. 
+
+If you use the **master** (recommended unless you are member of the WP128 and organize Hare and Hound exercices for PLATO), then keep ```prior_fct_name=io_ms_Global;``` as this is the only available option for the moment on the master version.
+
+***
+	model_fct_name=; // Useless in most situations (except for dev/debug). The model must be present in the .model file 
+Leave blank. This is an input only useful for internal tests.
+***
+	likelihood_fct_name=chi(2,2p); 
+
+Name of the function that will calculate the likelihood. two choices:
+* ```chi_square```: Usual chi square function used for Gaussian errors. **Do note use for power spectrum fitting** 
+* ```chi(2,2p)``` : To use if the noise distribution follows a chi square with 2p degree of freedom. **Must be used for power spectrum fitting**
+
+        likelihood_params=1; 
+In case the likelihood function requires some constant parameter, it should appear here.  In the case of a ```chi(2,2p)``` statistics, you must set this to ```p```. '''p''' is usually equal to 1, unless you performed a power spectrum average. See [Appourchaux T., A&A, 2003](http://adsabs.harvard.edu/abs/2003A%26A...412..903A) for further information.
+***
 
 _**Data** Section_
 
