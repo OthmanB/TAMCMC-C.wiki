@@ -106,8 +106,83 @@ In case the likelihood function requires some constant parameter, it should appe
 ***
 
 _**Data** Section_
+This section contains the information on the inputs data. The program uses the information on the variables below to properly handle input data and their associated uncertainties (if any).
+***
+	verbose_data=0; 
+
+Variable that shows the data on the screen if set to 1. We recommend to set it to 0 because asteroseismic data can contain 10^5 data points (for longest Kepler data). 
+***
+	x_col=0; // column that contains the x axis (if any). Set to -1 if irrelevant
+	y_col=1; // column that contains the y axis (if any). Set to -1 if irrelevant
+	ysig_col=-1;  // column that contains the uncertainty (if any). Set to -1 if irrelevant
+Input data files have for extension '.data' and must be organized in columns. The file can have as many columns as you like, however, you need to specify which columns provides the x-axis values (frequencies of the power spectrum in microHz) adn which column has the y-axis values (power of the spectrum). 
+In the case of a power spectrum fitting the variable ```ysig_col``` is not required and must be set to -1. This because the chi(2,2p) distribution is not defined by the variance. If it happens that you fit using with a gaussian likelihood (chi_square fitting), then the column that contain the uncertainties can be specified using ```ysig_col```.
+
+***
 
 _**Outputs** Section_
+This section is dedicated to the required variables for proper handling of the outputs. Here you can control how much information you can retrieve from the MCMC process, control how frequently the data are saved and their basic format.
+Many of these options are not critical, but a proper setup will make your sampling process more efficient.
+***
+	Nsamples=150;  Number of computed samples
+```Nsamples``` controls the number of samples that should be computed. **You do not need to change this value because this actually controlled by the config_presets.cfg file. **
+***
+	Nbuffer=15000;
+```Nbuffer``` controls how frequently data are written on disk. Because it is also the number of samples that are kept in memory, this is a critical parameters **that must be tuned wisely according to the physical memory of your system and how fast your HDD are**. It is hard to predict the best buffer size due to the fact that the memory usage also depend on the data volume. For a modern machine, typically there is 16 Gb of memory. Then you can run 6 parallel instances of the program (e.g. on 6 different cores) analysing LEGACY Kepler data (up to 4 years of data) without problem with ```Nbuffer=10000```. 
+You can increase this if you have more memory (or less parallel instances) in order to minimize the time spent on writting on output files.
+**As a rule of thumb, try to write on output files less than a couple of times per day**.
+***
+	erase_old_files=1;  if set to 0, it appends the existing files (if any exist)
+This option is to control wether the program should append or not the output files. **The normal user does not need to change this** because config_presets.cfg will manage this. 
+***
+	file_format=binary;  "text" or "binary". Alternatively, "debug" is to generate both type of files (to compare outputs from both files)
+You can request outputs to be in text format. But ***I strongly discourage this*** because output files will be huges. It is only interesting for small-size problem (eg. global seismic parameter fitting, which is not yet entirely test in the current versions).
+**It is therefore recommended to keep ```file_format=binary;```
+***
+All the following variables help to select which outputs have to be written on disk. Note that outputs that are not written will be permanently lost. Let's briefly explain each of those options.
+ 
+	get_params=1;  
+If set to 1, this will save the parameters (constant and variables) of the fitted model. **For the normal user, this option should always be set to 1**.
+
+	get_statcriteria=1;  
+If set to 1, this will save the statistical parameters (logLikelihood, logPrior, logPosterior, ...). **For the normal user**, I recommend to always set this to 1
+
+	get_proposal_params=0;  
+If set to 1, save the proposal parameters (sigmas, mus, covarmats) of the parallel chains. 
+**This is not a critical output and does not need to be saved unless for debug purpose.**
+
+	get_parallel_tempering=1; 
+If set to 1, this will save the parallel tempering information (swaped chain, probability, ...). **In most situations this is not required. But the output files keeping these information are only few Mb and it cost nothing to always keep this to 1.**
+
+	get_models=0;  
+If set to 1, this will save the models for all chains. **I strongly encourage to keep this to 0. This because for large data set, say greater than few thousand points (always the case with seismology) the output data files are getting HUGE and will saturate the memory.** By security even when set to 1, the program forbids to save the full models if the data are too large.
+*** 
+	output_root_name=;
+	output_dir=;
+	params_txt_fileout=params; 
+	proposal_txt_fileout=proposals; 
+	parallel_tempering_txt_fileout= parallel_tempering; 
+	model_txt_fileout= models;
+	stat_txt_fileout= stat_criteria;
+	acceptance_txt_fileout= acceptance;
+The above variables are for defining the name and directories of output files. **The normal user does not need to touch any of these option**. This will be automatically handled by config_presets.cfg.
+***
+	do_restore_last_index=0; Set this to 1 if you need to restart an Training phase which improperly stoped (do_restore_proposal and do_restore_variables might also be 1 in that case)
+	do_restore_proposal=0; If set to 1, restore the proposal law (covariance matrix) of a previous run
+	do_restore_variables=0; If set to 1, restore the last values for variables of a previous run
+	do_restore_proposal_mean=0; If set to 1, DO NOT restore the last value for the proposal BUT restore the average proposal law (over Nbuffer) as stored in the restore file. Often better to use the mean for the Acquire phase (more accurate covariance matrix)
+	restore_dir=; The directory where all files required to restore a run are put. 
+	restore_file_in=restore_; The root name of the restored files. 
+	restore_file_out=restore_; Same as restore_file_in, but this is the name for output files
+
+These variables control how the program behave at starts when it encounter existing restore files for a given analysis. Basically, the program need to know whether the analysis should be restarted ignoring the last state of the markov chain (as saved in the restore files), partially accounting for that information (e.g. ignore the saved covariance matrix and just restart the process at the last point) or fully account for it (restore all information of the last point in the MCMC chain). 
+
+**Although those variables are critical for a proper management of the outputs, the normal user does not needed to modify any of these options.** They will be automatically handled by the config_preset.cfg.
+***
+        do_backup_input_file=1; If set to 1, compress and save the [identifier].data into the [outputs_dir]/inputs_backup/ directory
+	do_backup_cfg_files=1;  If set to 1, compress and save the [identifier].model, config_default.cfg, errors_default.cfg and config_presets.cfg into the [outputs_dir]/inputs_backup/ directory
+
+Options that let you decided whether you wish to save the input data and configuration files in a zip file. 
 
 _**Diagnostics** Section_
 
