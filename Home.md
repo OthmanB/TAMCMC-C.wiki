@@ -10,7 +10,7 @@ This Wiki will not go through the details of the part 1. Instead it is intended 
 
 We will review the following:
 
-1. How to setup the compiler and compile the program
+1. [How to setup the compiler and compile the program](https://github.com/OthmanB/TAMCMC-C/wiki/Compiling)
 2. How to perform the initial setup of the MCMC process and handling input/outputs for the default configuration
 3. Description of the object-specific model and data file structure (*.data and *.model)
 4. Description of the data and model processor, based on the config_preset.cfg file
