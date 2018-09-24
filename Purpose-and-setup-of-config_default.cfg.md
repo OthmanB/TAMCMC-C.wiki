@@ -1,5 +1,3 @@
-## Purpose and setup of config_default.cfg
-
 In principle this file can be directly used for performing the MCMC analysis. But due to the intricacies of the parameters listed in the file, we will see that the normal user should only change some options and always use the config_presets instead for most options related to the output handling. This in order to avoid conflicting setup of the configuration variables.
 
 An example of this file is given [here](https://github.com/OthmanB/TAMCMC-C/wiki/Example:-config_default.cfg). Please review it before reading what follows. The **config_default.cfg** file is divided in sections. There is also a basic syntax for handling comments and input/outputs. The structure of the file allows for comments.
