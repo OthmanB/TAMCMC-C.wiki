@@ -5,8 +5,10 @@ In this page, we review what mandatory changes the user has to make in order to 
 
 Three configuration files should be setup. These are given with their relative path here below:
    * **Config/default/config_default.cfg**: Provides all required variables for an MCMC analysis. 
-   * **Config/default/errors_default.cfg**
-   * **Config/config_presets.cfg**
+   * **Config/default/errors_default.cfg**: Provides initial uncertainties values for each parameters. This is used to construct the initial covariance matrixes for the MCMC sampling process.
+   * **Config/config_presets.cfg**: This is the master configuration file. It manages the MCMC sampling tasks.
+
+To learn more about the setup of the config_default.cfg file, go here.
 
 ## Purpose and setup of config_default.cfg
 
@@ -31,11 +33,11 @@ This section contains all variables that control the Metropolis-Hasting with Tru
 Let's see the purpose of each line:
 
 ***
-	```target_acceptance=0.234;```
+	target_acceptance=0.234;
 This variable controls the target acceptance rate. The Robins-Monroe algorithm will automatically tweak the covariance matrix of the Gaussian proposal law, so that the process maintains an acceptance rate around that value. For a Metropolis-Hasting of large dimensionality (N>3), this must be 0.234. For a MALA algorithm this should be around 0.5. **Note that the MALA algorithm requires the computation of the local gradient (e.g. using a grid or an analytical formula) in order to outperform the classical MH algorithm**. 
 For power spectrum fitting (asteroseismology), this is not feasible in practice so that the MALA algorithm should not be used (and is not entirely implemented). Please let the default value (0.234). 
 ***
-	```c0=10;```
+	c0=10;
 Coefficient of relaxation for the optimisation of the covariance matrix. Empirically, large dimensionality requires c0 around 2. Small dimensionality requires c0 within 5-20. Default if for small parameter space. This parameter **does not need** to be changed here because config_presets.cfg overwrites the default value (see the 'Purpose and setup of config_presets.cfg' section in this page). 
 ***
 	epsilon1=1e-12;  
@@ -44,7 +46,7 @@ Coefficient of relaxation for the optimisation of the covariance matrix. Empiric
 
 Bundaries for the Robins-Monroe stochastic algorithm. These values must be typically defined using the numerical precision of the machine. **The default values are perfectly fine for a double precision calculation.** 
 ***
-	# Define zones where Learning is made in different ways
+
 	Nt_learn=1000, 2500, 100000;   DO NOT LEARN BELLOW THE FIRST VALUE OR AFTER THE LAST VALUE
 	periods_learn=1, 10;  if Nt_learn[0]< i <Nt_learn[1], learn every 5 times, etc... 
 
@@ -185,6 +187,48 @@ These variables control how the program behave at starts when it encounter exist
 Options that let you decided whether you wish to save the input data and configuration files in a zip file. 
 
 _**Diagnostics** Section_
+The diagnostics section enables you to control how chain diagnostics are performed and the visual rendering. Note that visual rendering can be performed only if GSL was included at compilation time.
+Note that diagnostics are performed at a refresh rate defined by Nbuffer (see the _**Output Section**_)
+***
+	chains_diags=1; 
+If set to 1, generates plots for the acceptance rate and for the likelihoods of all chains 
+***
+	evidence_diags=1;
+If set to 1, evaluates the evidence. This is calculated using the parallel chains, as per described in [Gregory, 2005 (book)](http://adsabs.harvard.edu/abs/2005blda.book.....G).
+***
+	pdfs_diags=1; 
+If set to 1, generate plots of the pdfs for the samples for all fitted parameters. Constant parameters are not shown. 
+***
+	model_initial_diags=1; If set to 1, generates a plot which shows the model on top of data at the first iteration
+	model_buffer_diags=0; If set to 1, generates a plot which shows the model on top of data, averaged over Nsamples=Nbuffer (and indexed by Ncopy)
+	model_final_diags=1; If set to 1, generates a plot which shows the model on top of data at the end of the analysis
 
+When set to 1, these option allow you to visual the fit. I recommend to let ```model_buffer_diags=0;``` as this is not very informative. The most important is certainly to keep ```model_initial_diags=1;``` because it allows you to perform a visual check of the goodness of the initial fit and evaluate if something wrong happened when generating the initial model.
+```model_final_diags=1``` is usually not really necessary as well.
+***
+	output_root_name=; E.G. the KIC number and/or calculation phase
+	output_dir=;
+	file_chains_diags=acceptance;
+	file_evidence_diags=evidence;
+	file_pdfs_diags=pdfs_plots; 
+	file_model_init_diags=model_init; 
+	file_model_buffer_diags=model_buffer; 
+	file_model_final_diags=model_final; 
+All the above option control the output directory and names for the diagnostic files. **You do not need to change any of this.** The config_presets.cfg file will be used to define the output directories automatically.
+***
+Here bellow are extra miscellaneous control variables for the plots/diagnostics. They are just controlling the visual outputs. The comments of each lines are self explanatory. **You do not need to change any of these**.
+
+	# When the model_*_diags are set to 1, it is possible to show the data and/or a smooth of the data. Two level of smooth can be overploted
+	# data_scoef1 and data_scoef2. Note that these coefficient should be in the same unit as the x-axis of the data (e.g. microHz or seconds)
+	# The variable show_original_data set whether we show or not the unsmoothed data when overploting all the curves (0 is recommended for very noisy data).
+	show_original_data=0;
+	data_scoef1=0.6; 
+	data_scoef2=2.0; 
+
+	# When the pdfs_diags is set to 1, histograms are created. It is required to set the number of classes for those histograms
+	Nclasses=200; Number of classes for the histograms
+
+	# Interpolation factor for the evidence computation. Used to interpolate beta=1/Tcoefs and <P(D|M,I)>(beta) so that the evidence is precise
+	evidence_interpolation_factor=1000;
 
 
