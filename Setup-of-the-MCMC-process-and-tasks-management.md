@@ -29,6 +29,43 @@ Lets review section by section the content and purpose of each lines
 
 _**MALA** Section_
 
+This section contains all variables that control the Metropolis-Hasting with Truncated Langevin algorithm (MALA). This section is important but the normal user will not require to change it significantly.
+Let's see the purpose of each line:
+
+***
+	```target_acceptance=0.234;```
+This variable controls the target acceptance rate. The Robins-Monroe algorithm will automatically tweak the covariance matrix of the Gaussian proposal law, so that the process maintains an acceptance rate around that value. For a Metropolis-Hasting of large dimensionality (N>3), this must be 0.234. For a MALA algorithm this should be around 0.5. **Note that the MALA algorithm requires the computation of the local gradient (e.g. using a grid or an analytical formula) in order to outperform the classical MH algorithm**. 
+For power spectrum fitting (asteroseismology), this is not feasible in practice so that the MALA algorithm should not be used (and is not entirely implemented). Please let the default value (0.234). 
+***
+	```c0=10;```
+Coefficient of relaxation for the optimisation of the covariance matrix. Empirically, large dimensionality requires c0 around 2. Small dimensionality requires c0 within 5-20. Default if for small parameter space. This parameter **does not need** to be changed here because config_presets.cfg overwrites the default value (see the 'Purpose and setup of config_presets.cfg' section in this page). 
+***
+	epsilon1=1e-12;  
+	epsilon2=1e-12;
+	A1=1e14;  
+
+Bundaries for the Robins-Monroe stochastic algorithm. These values must be typically defined using the numerical precision of the machine. The default values are perfectly fine for a double precision calculation. 
+Bundary for the Robins-Monroe stochastic algorithm. Must be as large as the numerical precision of the machine allows.
+***
+	# Define zones where Learning is made in different ways
+	Nt_learn=1000, 2500, 100000;   DO NOT LEARN BELLOW THE FIRST VALUE OR AFTER THE LAST VALUE
+	periods_learn=1, 1;  if Nt_learn[0]< i <Nt_learn[1], learn every 5 times, etc... THIS MUST BE OF size=Nt_learn.size()-1
+
+	# ---------------- Controls for the MALA  -----------------
+	use_drift=0;  When 0, use the MH scheme instead of the MALA scheme ; NOT IMPLEMENTED
+	delta=0;  This parameter is only for the MALA algorithm (ie, when the gradient is available). For a RWM, set to 0... ; NOT IMPLEMENTED
+	delta_x=1e-10;  Boundary for the MALA... not used for the RWM mode ; NOT IMPLEMENTED
+ 
+ 	# ----------- Controls for the parallel tempering ---------
+ 	Nchains=8;   Number of parallel chains
+	dN_mixing=1.;  Perform a chain mixing (parallel tempering) every dN_mixing
+ 	lambda_temp=1.95; value should always be adjusted so that 120<Tmax<200
+
+	# --------- Experimental extra parameters ----------
+	# ------ These are not yet fully implemented ------
+	proposal_type=Random; Exact_on_grid does not yet exist // PARTLY IMPLEMENTED
+
+
 _**Modeling** Section_
 
 _**Data** Section_
