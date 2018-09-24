@@ -1,16 +1,14 @@
-# Setup of the MCMC process and tasks management
-
 The setup of the program requires to edit or review three configuration files located in the relative path **Config/** and **Config/default/**. In addition, the user will require to provide a object-specific configuration file as well as an object-specific data file. With the current implementation of the code, each object will be a star (or a simulated star) for which you will need to provide the initial guesses, the priors and the data in order to perform the analysis. 
 In this page, we review what mandatory changes the user has to make in order to make the program work. We will discuss how to use some of the options in the main configuration files. Finally details on the expected object-specific inputs will be given.
 
-## Main configuration files and their purpose
+# Main configuration files and their purpose
 
 Three configuration files should be setup. These are given with their relative path here below:
    * **Config/default/config_default.cfg**: Provides all required variables for an MCMC analysis. 
    * **Config/default/errors_default.cfg**
    * **Config/config_presets.cfg**
 
-### Purpose and setup of config_default.cfg
+## Purpose and setup of config_default.cfg
 
 In principle this file can be directly used for performing the MCMC analysis. But due to the intricacies of the parameters listed in the file, we will see that the normal user should only change some options and always use the config_presets instead for most options related to the output handling. This in order to avoid conflicting setup of the configuration variables.
 
@@ -27,7 +25,7 @@ The syntax is as follows:
 
 Lets review section by section the content and purpose of each lines
 
-_**MALA** Section_
+### _**MALA** Section_
 
 This section contains all variables that control the Metropolis-Hasting with Truncated Langevin algorithm (MALA). This section is important but the normal user will not require to change it significantly.
 Let's see the purpose of each line:
@@ -44,27 +42,41 @@ Coefficient of relaxation for the optimisation of the covariance matrix. Empiric
 	epsilon2=1e-12;
 	A1=1e14;  
 
-Bundaries for the Robins-Monroe stochastic algorithm. These values must be typically defined using the numerical precision of the machine. The default values are perfectly fine for a double precision calculation. 
-Bundary for the Robins-Monroe stochastic algorithm. Must be as large as the numerical precision of the machine allows.
+Bundaries for the Robins-Monroe stochastic algorithm. These values must be typically defined using the numerical precision of the machine. **The default values are perfectly fine for a double precision calculation.** 
 ***
 	# Define zones where Learning is made in different ways
 	Nt_learn=1000, 2500, 100000;   DO NOT LEARN BELLOW THE FIRST VALUE OR AFTER THE LAST VALUE
-	periods_learn=1, 1;  if Nt_learn[0]< i <Nt_learn[1], learn every 5 times, etc... THIS MUST BE OF size=Nt_learn.size()-1
+	periods_learn=1, 10;  if Nt_learn[0]< i <Nt_learn[1], learn every 5 times, etc... 
 
-	# ---------------- Controls for the MALA  -----------------
+The training phase is done over some duration. This duration is measured in unit of MCMC iteration. Furthermore, the training does not necessarily need to be done at every iteration, although personal empirical tests showed that it is better to do so. Here Nt_learn is an array that contains as many field as you wish (say of size M) and that is associated with periods_learn (array of size M-1, the number of time intervals), whose specify the periods for the training. 
+In the example above, the training starts only if iteration>1000. Between 1000<iteration<2500, it performs the Gaussian matrix adaptation (proposal law) every 1 iteration. Then between 2500<iteration<100000 the training is performed only every 10 iterations.
+**We recommend to set ```periods_learn=1,1;``` and to not touch Nt_learn.**
+
+***
 	use_drift=0;  When 0, use the MH scheme instead of the MALA scheme ; NOT IMPLEMENTED
 	delta=0;  This parameter is only for the MALA algorithm (ie, when the gradient is available). For a RWM, set to 0... ; NOT IMPLEMENTED
 	delta_x=1e-10;  Boundary for the MALA... not used for the RWM mode ; NOT IMPLEMENTED
- 
- 	# ----------- Controls for the parallel tempering ---------
+
+**This section is not entirely implemented because it is not possible to use a MALA algorithm when fitting the asteroseismic power spectrum of a star.** The variable here are controlling the Langevin (gradient) part of the MALA algorithm and would require an analytical formula to describe the local derivative or a grid of models.
+**Keep the default values as show above**
+
+ ***
  	Nchains=8;   Number of parallel chains
 	dN_mixing=1.;  Perform a chain mixing (parallel tempering) every dN_mixing
  	lambda_temp=1.95; value should always be adjusted so that 120<Tmax<200
+The above variables control how many parallel chains ```Nchains``` should be used, and how many iteration we should wait before swaping chains. ```lambda_temp``` also allows you to control the temperature of each parallel chain as T_i=lambda_temp^(i), with 0<i<Nchains-1.  
 
-	# --------- Experimental extra parameters ----------
-	# ------ These are not yet fully implemented ------
-	proposal_type=Random; Exact_on_grid does not yet exist // PARTLY IMPLEMENTED
+The values shown above are perfectly fine for performing a robust seismic analysis. 
 
+**However if you wish to compute a reliable estimate of the _Bayesian evidence_**, you need to set ```Nchains=12;``` or higher. ```lambda_temp``` must then be adjusted so that T_imax is around 120 (and not higher than 200).
+
+**Do not set Nchains to values lower than 3.**
+
+*** 	
+     proposal_type=Random; Exact_on_grid does not yet exist // PARTLY IMPLEMENTED
+This variable controls whether we sample randomly over a grid (fixed precision defined by a grid) or perform a classical MCMC using the double precision. This is of no use for the current implementation and is just an experimental feature.
+**Keep the value as above.**
+***
 
 _**Modeling** Section_
 
