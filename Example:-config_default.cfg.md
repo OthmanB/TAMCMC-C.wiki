@@ -1,3 +1,5 @@
+Please use this config_default.cfg as a template for TAMCMC-C version 1.3 or greater.
+
 ```
 #---------------------------------------
 # Configuration File for the TAMCMC-C++
@@ -44,13 +46,10 @@
 	likelihood_fct_name=chi(2,2p); Name of the function that will calculate the likelihood. two choices: "chi_square" or "chi(2,2p)"
 	
 	likelihood_params=1; Parameters that could define the likelihood. e.g., in the case of a chi(2,2p) statistics (chi22p function), we need p
-
-	#cfg_model_file=/home/obenomar/Dropbox/Temporary/Project-Measure_a1a2a3_MS/Cpp-TAMCMC-v1.1.2/Config/inputs/model_Test_Gaussian/Gaussian.model; Contains the initial guesses and the priors in an ASCII format. To each model_fct_name, a given format is expected. IT IS STRONGLY RECOMMENDED TO NAME YOUR FILE WITH THE SAME NAME AS THE PRIOR_FCT_NAME
 	
 !Data:
 	# This section contains the information on the inputs data
 	verbose_data=0; If set to 1, shows the data on the screen
-        #file_data=/home/obenomar/Dropbox/Temporary/Project-Measure_a1a2a3_MS/Cpp-TAMCMC-v1.1.2/Config/inputs/model_Test_Gaussian/Gaussian.data; A two columns text file with the data
 	x_col=0; // column that contains the x axis (if any). Set to -1 if irrelevant
 	y_col=1; // column that contains the y axis (if any). Set to -1 if irrelevant
 	ysig_col=-1;  // column that contains the uncertainty (if any). Set to -1 if irrelevant
@@ -74,7 +73,6 @@
 
 	#  -----------  Variables defining the output files. Do not write the filename full path and extension ----------- 
 	output_root_name=;
-	output_dir=/home/obenomar/Simulations/100002741/Outputs/1100/outputs/;
 	params_txt_fileout=params; 
 	proposal_txt_fileout=proposals; 
 	parallel_tempering_txt_fileout= parallel_tempering; 
@@ -113,7 +111,6 @@
 	# -------------- Names of the output directories and output files ----------------
 	#For files, the extension is not necessary
 	output_root_name=; E.G. the KIC number and/or calculation phase
-	output_dir=;
 	file_chains_diags=acceptance;
 	file_evidence_diags=evidence;
 	file_pdfs_diags=pdfs_plots; 
