@@ -1,3 +1,4 @@
+```
 # When starting a new MCMC, it is required to initialize the covariance matrix. This files defines the initial error terms 'err' for each parameters
 # The Matrix of covariance is initialised as a diagnonal matrix 2.38^2 M/Nvars. The diagonal terms are the terms 1/err^2. 
 # Initial values of err are defined as err[i] = A.var[i] + B, with A and B the values listed here. These are automatically adjusted during the Burn-in/Learning phase.
@@ -22,3 +23,4 @@ Harvey-Noise_H		0.03		0.0			error on the Hmax of the Harvey-like profile
 Harvey-Noise_tc		0.015		0.0			error on the tc of the Harvey-like profile
 Harvey-Noise_p		0.015		0.0			error on the p of the Harvey-like profile
 White_Noise_N0		0.015		0.0002			error on the White noise term
+```
