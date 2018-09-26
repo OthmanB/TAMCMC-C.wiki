@@ -123,6 +123,6 @@ In this situation, you can do the following to restart the run from the last res
 
 3. Optionally, you can change the number of samples to be processed. This could be useful if you perform an Acquire phase and realise that you need more samples to properly sample the posterior.
 
-4. Be sure to set ```start_index_processing``` and possibly ```last_index_processing``` to the correct value (0 for a **Burn-in**, 1 for a **Training** and 2 for an **Acquire**
+4. Be sure to set ```start_index_processing``` and possibly ```last_index_processing``` to the correct value (0 for a **Burn-in**, 1 for a **Training** and 2 for an **Acquire**)
 
 ***
