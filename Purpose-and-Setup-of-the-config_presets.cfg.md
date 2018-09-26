@@ -72,7 +72,7 @@ This means that the program will load the restore file for the **Burn-in phase**
 
 **Note 2: **
 
-** In principle, results obtained during the Training phase are accurately sampling the pdfs of the target distribution. This is actually proven asymptotically (for ```Nsamples --> infinity```) in the Atchade Y., 2005, the paper that serves as basis for my program. However, I noticed that in practice, the pdfs can appear twisted by the existing feedback between the adaptive algorithm and the actual MCMC process. This twisting is weak for i>200 000 iterations, and ignoring the first hundred of thousands iterations of the training phase will provide a very good evaluation of the final pdfs in most cases.
+** In principle, results obtained during the Training phase are accurately sampling the pdfs of the target distribution. This is actually proven asymptotically (for ```Nsamples --> infinity```) in the [Atchade T., 2005](https://pdfs.semanticscholar.org/0f0c/30a5bb83291007915f5b23614d0be62cd304.pdf), the paper that serves as basis for my program. However, I noticed that in practice, the pdfs can appear twisted by the existing feedback between the adaptive algorithm and the actual MCMC process. This twisting is weak for i>200 000 iterations, and ignoring the first hundred of thousands iterations of the training phase will provide a very good evaluation of the final pdfs in most cases.
 
 **However, NEVER consider results from the training phase as accurate. The final and trusted results should ALWAYS be those obtained from the Acquire phase**.
 
