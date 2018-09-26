@@ -66,19 +66,19 @@ You will note that this time, ```restore=1```, ```core_out=L``` and ```core_in=B
 
 This means that the program will load the restore file for the **Burn-in phase** (because ```core_in=B```) of the object that is analysed, write outputs by tagging the filenames using the letter ```L``` and restore the last position of the MCMC process achieved during the **Burn-in phase**. It is important to note that here the covariance matrix of the **Burn-in phase** will not be used as starting point, which is the particularity of ```restore=1```. Instead, the program will use the initial covariance matrix as defined by values in ```errors_default.cfg```. If you wish to restore last position of the MCMC process **and** the full covariance matrix, it is required to set ```restore=2```.
 
-**Note 1: **
+**Note 1:**
 
-**Setting ```restore=2``` is not recommended during the training phase: During the Burn-in step, the covariance matrix is adapted based on positions in the parameter space that are very poorly representing the global posterior distribution. It is therefore very likely that the covariance matrix was extremely poorly estimated (in particular correlations on non-diagonal terms), which may render difficult to evaluate the best covariance matrix (terms in the matrix very inappropriate).**
+**Setting ```restore=2``` is not recommended during the training phase:** During the Burn-in step, the covariance matrix is adapted based on positions in the parameter space that are very poorly representing the global posterior distribution. It is therefore very likely that the covariance matrix was extremely poorly estimated (in particular correlations on non-diagonal terms), which may render difficult to evaluate the best covariance matrix (terms in the matrix very inappropriate).
 
-**Note 2: **
+**Note 2:**
 
-** In principle, results obtained during the Training phase are accurately sampling the pdfs of the target distribution. This is actually proven asymptotically (for ```Nsamples --> infinity```) in the [Atchade T., 2005](https://pdfs.semanticscholar.org/0f0c/30a5bb83291007915f5b23614d0be62cd304.pdf), the paper that serves as basis for my program. However, I noticed that in practice, the pdfs can appear twisted by the existing feedback between the adaptive algorithm and the actual MCMC process. This twisting is weak for i>200 000 iterations, and ignoring the first hundred of thousands iterations of the training phase will provide a very good evaluation of the final pdfs in most cases.
+In principle, results obtained during the Training phase are accurately sampling the pdfs of the target distribution. This is actually proven asymptotically (for ```Nsamples --> infinity```) in the [Atchade T., 2005](https://pdfs.semanticscholar.org/0f0c/30a5bb83291007915f5b23614d0be62cd304.pdf), the paper that serves as basis for my program. However, I noticed that in practice, the pdfs can appear twisted by the existing feedback between the adaptive algorithm and the actual MCMC process. This twisting is weak for i>200 000 iterations, and ignoring the first hundred of thousands iterations of the training phase will provide a very good evaluation of the final pdfs in most cases.
 
 **However, NEVER consider results from the training phase as accurate. The final and trusted results should ALWAYS be those obtained from the Acquire phase**.
 
 **Note 3:**
 
-** ```restore =1``` or ```restore =2``` ALWAYS create a new file. This means that if there is an existing run with of the same object, with the same tag (```B```, ```L``` or ```A```), all data of that past run WILL BE LOST.** If you want to finish a run that stoped unnexpectly, read the last section of this page: **What to do if you need to complete an analysis that was interrupted?**
+**```restore =1``` or ```restore =2``` ALWAYS create a new file. This means that if there is an existing run with of the same object, with the same tag (```B```, ```L``` or ```A```), all data of that past run WILL BE LOST.** If you want to finish a run that stoped unnexpectly, read the last section of this page: **What to do if you need to complete an analysis that was interrupted?**
   
 ### Acquire Phase
 
