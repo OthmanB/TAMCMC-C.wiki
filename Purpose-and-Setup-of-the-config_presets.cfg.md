@@ -42,7 +42,7 @@ This table of values defines what kind of process is made, how many samples are 
 
 Let's see how to read this table. For each of these phases:
 
-### Burn-in
+### Burn-in Phase
 In the example, **we first perform a Burn-in**. This phase is always necessary when  performing a new analysis of an object, because your initial guesses will always far from the true and the MCMC process needs time to converge towards the region of interest (around the global maximum of probability).
 
 Because it is assumed that this is the first time the object is analysed, we have ```restore=0``` for that phase. This means that the analysis start from the initial input values provided in the .model file. 
@@ -51,16 +51,59 @@ The duration of Burn-in is model and guess dependent. If you have very poor gues
 
 During that phase, we adapt the covariance matrix because it is certain that the initial covariance matrix is far from the actual optimal covariance matrix. The coefficient of relaxation for the adaptive process is here set to ```c0=1.8``` which is suitable for large parameter spaces (N>>10). **You certainly do not need to modify it for an asteroseismic analysis.**
 
-The outputs from the **Burn-in** are written in a file which will be tagged as Burn-in by putting the letter ```B``` in the name of the output files. For example, if your object is named **MYSTAR**, the output files will be of the form ``` MYSTAR_B_*.*```. You can of course change this as you wish.
+The outputs from the **Burn-in** are written in a file which will be tagged as Burn-in by putting the letter ```B``` (```core_out = B```) in the name of the output files. For example, if your object is named **MYSTAR**, the output files will be of the form ``` MYSTAR_B_*.*```. You can of course change this as you wish.
 
-### Learning / Training
+Note that ```core_in = B``` is not used because ```restore=0``` so that there is nothing to restore in that case.
 
-Once the MCMC has reach the region of the global maximum of probability, the actual sampling of the distribution can begin. But this can only be efficient if the covariance matrix of the proposal law is guarantee that the sampling is optimal, ie. that the acceptance rate is around 23.4%. This is achieved by performing a learning (or training) of the covariance matrix on the data. **The second column of the table is for that purpose**. 
+### Learning / Training Phase
+
+Once the MCMC has reached the region of the global maximum of probability, the actual sampling of the distribution can begin. But this can only be efficient if the covariance matrix of the proposal law guarantees that the sampling is optimal, ie. that the acceptance rate is around 23.4%. This is achieved by performing a learning (or training) of the covariance matrix on the data. **The second column of the table is for that purpose**. 
 
 For this phase you have ```processing = Learning```. Also ```Nsamples=700000``` and ```c0=1.7```. The number of samples may look very large. However, because the precision of the estimates of the covariance matrix increases with ```Nsamples```, this long Training phase is required. Empirically for seismology, I found that those values **always** guarantee an optimal sample, with an acceptance rate between 18% and 25%. Note that if you reduce Nsamples, you should also reduce c0 in order to maintain the same level of "adaptive capability". This because the training correspond to a coupling of the MCMC process with an adaptive algorithm (here a Robbins-Monro algorithm), the coupling strength decreasing as ```1/i``` (```i``` being the iteration number). 
 
 Meanwhile, reducing ```Nsamples``` and ```c0``` make you less efficiently adapting the covariance matrix to the data. This may lead to an optimisation over a local region of the parameter space and to a bad evaluation of the global covariance matrix. This is especially true if the dimensionality of the problem is very large (as it is the case in asteroseimology).
 
 **If you have time, I invite you to try to play with ```Nsamples``` and ```c0``` during the training phase in order to see its effect on the acceptance rate (saved in an eps file along with the likelihood in the ```diags``` directory) during the Acquire phase. Otherwise, just keep the default values shown above.** 
+
+You will note that this time, ```restore=1```, ```core_out=L``` and ```core_in=B```. 
+
+This means that the program will load the restore file for the **Burn-in phase** (because ```core_in=B```) of the object that is analysed, write outputs by tagging the filenames using the letter ```L``` and restore the last position of the MCMC process achieved during the **Burn-in phase**. It is important to note that here the covariance matrix of the **Burn-in phase** will not be used as starting point, which is the particularity of ```restore=1```. Instead, the program will use the initial covariance matrix as defined by values in ```errors_default.cfg```. If you wish to restore last position of the MCMC process **and** the full covariance matrix, it is required to set ```restore=2```.
+
+**Note 1: **
+
+**Setting ```restore=2``` is not recommended during the training phase: During the Burn-in step, the covariance matrix is adapted based on positions in the parameter space that are very poorly representing the global posterior distribution. It is therefore very likely that the covariance matrix was extremely poorly estimated (in particular correlations on non-diagonal terms), which may render difficult to evaluate the best covariance matrix (terms in the matrix very inappropriate).**
+
+**Note 2: **
+
+** In principle, results obtained during the Training phase are accurately sampling the pdfs of the target distribution. This is actually proven asymptotically (for ```Nsamples --> infinity```) in the Atchade Y., 2005, the paper that serves as basis for my program. However, I noticed that in practice, the pdfs can appear twisted by the existing feedback between the adaptive algorithm and the actual MCMC process. This twisting is weak for i>200 000 iterations, and ignoring the first hundred of thousands iterations of the training phase will provide a very good evaluation of the final pdfs in most cases.
+
+**However, NEVER consider results from the training phase as accurate. The final and trusted results should ALWAYS be those obtained from the Acquire phase**.
+
+**Note 3:**
+
+** ```restore =1``` or ```restore =2``` ALWAYS create a new file. This means that if there is an existing run with of the same object, with the same tag (```B```, ```L``` or ```A```), all data of that past run WILL BE LOST.** If you want to finish a run that stoped unexpectly, read the last section of this page: **What to do if you need to complete an analysis that was interrupted?**
+  
+### Acquire Phase
+
+To start the **Acquire phase** one needs to have finished the **Burn-in and Training phase**. 
+
+During the **Acquire phase**, the adaptive process is turned OFF (```c0=0```) and both final state of the training phase adn adapted the covariance matrix are used to start the new run. This explains that we have ```restore=2``` and ```core_in=L```.
+Following the logic explained above, ```core_out=A``` means that the outputs of this analysis will be tagged using the ```A``` letter.
+
+**You are free to set the number of samples as you wish here. But ```Nsamples=500 000``` is always a good start.**
+
+### What to do if you need to complete an analysis that was interrupted?
+
+In some rare occasion, the MCMC process may encounter some numerical issues, or you computer may experience a power failure, etc... In that case, you may not have been able to finish all of the wished samples.
+
+In this situation, you can do the following to restart the run from the last restore point (how frequent the restore point is done is controlled by Nbuffer in ```config_default.cfg```):
+
+1. For the desired phase, set ```restore=3```, contrary to ```restore=0,1,2```, this will **append** the output file, if they already exist.
+
+2. For the desired phase, set ```core_in``` to be the same as ```core_out``. This will load data from the file set in ```core_in```, and write on that same file by appending existing data. For example to continue a learning phase from it last position: ```core_in=L``` and ```core_out=L```
+
+3. Optionally, you can change the number of samples to be processed. This could be useful if you perform an Acquire phase and realise that you need more samples to properly sample the posterior.
+
+4. Be sure to set ```start_index_processing``` and possibly ```last_index_processing``` to the correct value (0 for a **Burn-in**, 1 for a **Training** and 2 for an **Acquire**
 
 ***
