@@ -27,7 +27,7 @@ As for the outputs, a subdirectory will be created using the name of the task (d
 
 ***
       processing      = Burn-in  , Learning , Acquire;  Names of the processed phase. Each phase corresponds to a preconfigured setup. This is also defining the input_root_name variable
-      Nsamples        = 15000     ,  400000  , 500000;   Number of samples processed at each phase
+      Nsamples        = 15000     ,  700000  , 500000;   Number of samples processed at each phase
       c0              = 1.8       ,   1.7  ,    0;     
       restore         =  0       ,    1    ,    2;     0= No restore, 1=Restore only the last values, 2=Restore last values and covariance matrix, 3=Restore all and append existing files
       core_out        =  B       ,    L    ,    A;   gives the suffix for output files. typical syntax: [ID]_[data_type]_[out_core].* [data_type] can be: 'restore' or output data filenames
@@ -36,12 +36,14 @@ As for the outputs, a subdirectory will be created using the name of the task (d
 Configuration that will be executed for each given ID. You can put as many phase as you wish. Allowed phase name: Burn-in, Learning, Acquire, ptest
 Inputs/Outputs restore files might have for syntax: [ID]_restore_[process].dat. process is 'B' (Burn-in) or 'L' (Learning) or 'A' (Acquire)
 
-This table of values defines what kind of process is made (**Burn-in**, **Learning** or **Acquire**), how many samples are performed at each step, and the initial starting point of the analysis. Note that in the example, the number of columns is limited to 3. But in practice you can put as many column as you want (although this is of little interest in most situations).
+This table of values defines what kind of process is made, how many samples are performed at each step, and the initial starting point of the analysis. Note that in the example, the number of columns is limited to 3. But in practice you can put as many column as you want (although this is of little interest in most situations). 
 
-Let's see how to read this table. For each of the phase:
+**However be aware that the name of the processing phase can only be one of these:** **Burn-in**, **Learning** or **Acquire**.
+
+Let's see how to read this table. For each of these phases:
 
 ### Burn-in
-In the example, we first perform a **Burn-in**. This phase is always necessary when  performing a new analysis of an object, because your initial guesses will always far from the true and the MCMC process needs time to converge towards the region of interest (around the global maximum of probability).
+In the example, **we first perform a Burn-in**. This phase is always necessary when  performing a new analysis of an object, because your initial guesses will always far from the true and the MCMC process needs time to converge towards the region of interest (around the global maximum of probability).
 
 Because it is assumed that this is the first time the object is analysed, we have ```restore=0``` for that phase. This means that the analysis start from the initial input values provided in the .model file. 
 
@@ -49,6 +51,16 @@ The duration of Burn-in is model and guess dependent. If you have very poor gues
 
 During that phase, we adapt the covariance matrix because it is certain that the initial covariance matrix is far from the actual optimal covariance matrix. The coefficient of relaxation for the adaptive process is here set to ```c0=1.8``` which is suitable for large parameter spaces (N>>10). **You certainly do not need to modify it for an asteroseismic analysis.**
 
-The outputs from the **Burn-in** are written in a file which will be tagged as Burn-in by putting the letter ```B``` in the name of the output files. For example, if your object is named **MYSTAR**, the output files will be of the form ```MYSTAR_B_*.*``
+The outputs from the **Burn-in** are written in a file which will be tagged as Burn-in by putting the letter ```B``` in the name of the output files. For example, if your object is named **MYSTAR**, the output files will be of the form ``` MYSTAR_B_*.*```. You can of course change this as you wish.
+
+### Learning / Training
+
+Once the MCMC has reach the region of the global maximum of probability, the actual sampling of the distribution can begin. But this can only be efficient if the covariance matrix of the proposal law is guarantee that the sampling is optimal, ie. that the acceptance rate is around 23.4%. This is achieved by performing a learning (or training) of the covariance matrix on the data. **The second column of the table is for that purpose**. 
+
+For this phase you have ```processing = Learning```. Also ```Nsamples=700000``` and ```c0=1.7```. The number of samples may look very large. However, because the precision of the estimates of the covariance matrix increases with ```Nsamples```, this long Training phase is required. Empirically for seismology, I found that those values **always** guarantee an optimal sample, with an acceptance rate between 18% and 25%. Note that if you reduce Nsamples, you should also reduce c0 in order to maintain the same level of "adaptive capability". This because the training correspond to a coupling of the MCMC process with an adaptive algorithm (here a Robbins-Monro algorithm), the coupling strength decreasing as ```1/i``` (```i``` being the iteration number). 
+
+Meanwhile, reducing ```Nsamples``` and ```c0``` make you less efficiently adapting the covariance matrix to the data. This may lead to an optimisation over a local region of the parameter space and to a bad evaluation of the global covariance matrix. This is especially true if the dimensionality of the problem is very large (as it is the case in asteroseimology).
+
+**If you have time, I invite you to try to play with ```Nsamples``` and ```c0``` during the training phase in order to see its effect on the acceptance rate (saved in an eps file along with the likelihood in the ```diags``` directory) during the Acquire phase. Otherwise, just keep the default values shown above.** 
 
 ***
