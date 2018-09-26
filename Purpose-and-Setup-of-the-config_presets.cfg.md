@@ -3,6 +3,7 @@ This is the main configuration file of the program, that you should use for sett
 At start, the program read the ```config_default.cfg``` first to perform the general setup of the MCMC. Then it overwrites the necessary MCMC variables in order to match what is requested in the ```config_presets.cfg``` file.
 The template of ```config_presets.cfg``` can be found [here](https://github.com/OthmanB/TAMCMC-C/wiki/Example:-config_presets.cfg). Please review it before reading what follows.
 
+The syntax of the file is the same as any other cfg file that I use. 
 Let's take a look at each section and line of this configuration file.
 ***   
      force_manual_config=0; 
@@ -20,6 +21,34 @@ In case you need to run a specific configuration file that is different from the
 As for the outputs, a subdirectory will be created using the name of the task (defined by the name of the .model and .data file). Within this subdirectory, files will be organised into various directories: ```diags```, ```diags/pdfs```, ```restore``` and ```outputs```. Those will be created automatically. The content of each of the directory is the following:
 
 * ```diags```: Contains binary (if requested as output format), text files and images that helps to diagnose the proper convergence of the MCMC process, to visualise the fit of the model and to visualise the pdfs. The quantity of outputs present in this directory is controled by the options defined in the ```config_default.cfg``` file.
-* ```diags/pdfs```: Contains two-column text files with the histogram for each parameters. Only the index of the parameter is shown so that this may not be the most convenient output to use during post-processing. For in-depth analysis, I recommend the use of my post-MCMC analysis program (written in IDL), given in https://github.com/OthmanB/PostTAMCMC-C-IDL.
+* ```diags/pdfs```: Contains two-column text files with the histogram for each parameters. Only the index of the parameter is shown so that this may not be the most convenient output to use. For an in-depth analysis, I recommend to start by using 
+ my post-MCMC analysis program (written in IDL), given in https://github.com/OthmanB/PostTAMCMC-C-IDL. Later, I may develop some C-Python toolset which will have the advantage to be free compared to IDL...
 * ```restore```: This is a directory that the last state of the MCMC chain either for the Burn-in, Training or Acquire phase. This is very useful as it contains all the information required to restart a process in case of unexpected failure, or if you wish to add more samples to your initial analysis. 
 
+***
+      processing      = Burn-in  , Learning , Acquire;  Names of the processed phase. Each phase corresponds to a preconfigured setup. This is also defining the input_root_name variable
+      Nsamples        = 15000     ,  400000  , 500000;   Number of samples processed at each phase
+      c0              = 1.8       ,   1.7  ,    0;     
+      restore         =  0       ,    1    ,    2;     0= No restore, 1=Restore only the last values, 2=Restore last values and covariance matrix, 3=Restore all and append existing files
+      core_out        =  B       ,    L    ,    A;   gives the suffix for output files. typical syntax: [ID]_[data_type]_[out_core].* [data_type] can be: 'restore' or output data filenames
+      core_in         =  B       ,    B    ,    L;
+
+Configuration that will be executed for each given ID. You can put as many phase as you wish. Allowed phase name: Burn-in, Learning, Acquire, ptest
+Inputs/Outputs restore files might have for syntax: [ID]_restore_[process].dat. process is 'B' (Burn-in) or 'L' (Learning) or 'A' (Acquire)
+
+This table of values defines what kind of process is made (**Burn-in**, **Learning** or **Acquire**), how many samples are performed at each step, and the initial starting point of the analysis. Note that in the example, the number of columns is limited to 3. But in practice you can put as many column as you want (although this is of little interest in most situations).
+
+Let's see how to read this table. For each of the phase:
+
+### Burn-in
+In the example, we first perform a **Burn-in**. This phase is always necessary when  performing a new analysis of an object, because your initial guesses will always far from the true and the MCMC process needs time to converge towards the region of interest (around the global maximum of probability).
+
+Because it is assumed that this is the first time the object is analysed, we have ```restore=0``` for that phase. This means that the analysis start from the initial input values provided in the .model file. 
+
+The duration of Burn-in is model and guess dependent. If you have very poor guess and a large parameter space, the Burn-in might be extremely long (e.g. around 100 000 samples for a main sequence star). Instead, if you wisely set your initial guesses, you might be able to save a lot of time by having a very short Burn-in phase (typically around 5000 samples if only few parameters are quite off). It is up to the user to guess what is the best duration, which is defined using the ```Nsamples``` variables. Make use of the likelihood plot provided in the ```diags``` directory to verify that your Burn-in phase was long enough.
+
+During that phase, we adapt the covariance matrix because it is certain that the initial covariance matrix is far from the actual optimal covariance matrix. The coefficient of relaxation for the adaptive process is here set to ```c0=1.8``` which is suitable for large parameter spaces (N>>10). **You certainly do not need to modify it for an asteroseismic analysis.**
+
+The outputs from the **Burn-in** are written in a file which will be tagged as Burn-in by putting the letter ```B``` in the name of the output files. For example, if your object is named **MYSTAR**, the output files will be of the form ```MYSTAR_B_*.*``
+
+***
