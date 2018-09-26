@@ -33,9 +33,6 @@ As for the outputs, a subdirectory will be created using the name of the task (d
       core_out        =  B       ,    L    ,    A;   gives the suffix for output files. typical syntax: [ID]_[data_type]_[out_core].* [data_type] can be: 'restore' or output data filenames
       core_in         =  B       ,    B    ,    L;
 
-Configuration that will be executed for each given ID. You can put as many phase as you wish. Allowed phase name: Burn-in, Learning, Acquire, ptest
-Inputs/Outputs restore files might have for syntax: [ID]_restore_[process].dat. process is 'B' (Burn-in) or 'L' (Learning) or 'A' (Acquire)
-
 This table of values defines what kind of process is made, how many samples are performed at each step, and the initial starting point of the analysis. Note that in the example, the number of columns is limited to 3. But in practice you can put as many column as you want (although this is of little interest in most situations). 
 
 **However be aware that the name of the processing phase can only be one of these:** **Burn-in**, **Learning** or **Acquire**.
@@ -81,7 +78,7 @@ This means that the program will load the restore file for the **Burn-in phase**
 
 **Note 3:**
 
-** ```restore =1``` or ```restore =2``` ALWAYS create a new file. This means that if there is an existing run with of the same object, with the same tag (```B```, ```L``` or ```A```), all data of that past run WILL BE LOST.** If you want to finish a run that stoped unexpectly, read the last section of this page: **What to do if you need to complete an analysis that was interrupted?**
+** ```restore =1``` or ```restore =2``` ALWAYS create a new file. This means that if there is an existing run with of the same object, with the same tag (```B```, ```L``` or ```A```), all data of that past run WILL BE LOST.** If you want to finish a run that stoped unnexpectly, read the last section of this page: **What to do if you need to complete an analysis that was interrupted?**
   
 ### Acquire Phase
 
@@ -92,6 +89,28 @@ Following the logic explained above, ```core_out=A``` means that the outputs of 
 
 **You are free to set the number of samples as you wish here. But ```Nsamples=500 000``` is always a good start.**
 
+***
+  
+      start_index_processing=0; 
+      last_index_processing=0; 
+These two values indicate which column of the table above should be processed. In the current example, only the **Burn-in phase** will be performed for **all tasks** (we will come back to the list of task later).
+
+If you wish to perform the **Burn-in** and **Training** phase sequentially, just set ```start_index_processing=0;``` and ```last_index_processing=1;```.
+
+To perform all three steps sequentially, set ```start_index_processing=0;``` and ```last_index_processing=2;```.
+
+***
+     table_ids=2, 2; Number of lines and number of columns
+     00088.0   1; A simulated data set
+     kplr008379927_kasoc-psd_slc_v2_1000  1;
+
+This section lists all task that have to be performed. The first line (```table_ids=2, 2;```) specifies the maximum size of the array. 
+
+The following lines give the task name (first column) and the argument for the likelihood function (see ```config_default.cfg```, option ```likelihood_params```). It is here set to 1 meaning that the fit is performed assuming a khi(2,2) distribution. If you set it to 2, will be a khi(2,4), etc...
+
+**Note that the name of the tasks MUST BE THE SAME as the name of the .data and .model file associated to the task.**
+ 
+***
 ### What to do if you need to complete an analysis that was interrupted?
 
 In some rare occasion, the MCMC process may encounter some numerical issues, or you computer may experience a power failure, etc... In that case, you may not have been able to finish all of the wished samples.
