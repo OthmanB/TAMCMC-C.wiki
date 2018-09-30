@@ -3,12 +3,11 @@
 Those are expected to follow a simple ascii format, divided in columns, with a header and optional labels and units.
 
 Here below is a sample of such a data file, containing three columns.
-'''
 
-#  Simulation created using Spectra-Simulator-CPP-v2
-#  freq (microHz)  spectrum (ppm2/microHz)  model spectrum (ppm2/microHz)
-!      Frequency            Simulated PSF          Noiseless PSF
-*      (microHz)           (ppm^2/microHz)         (ppm^2/microHz)
+    #  Simulation created using Spectra-Simulator-CPP-v2
+    #  freq (microHz)  spectrum (ppm2/microHz)  model spectrum (ppm2/microHz)
+    !   Frequency           Simulated PSF          Noiseless PSF
+    *   (microHz)           (ppm^2/microHz)        (ppm^2/microHz)
         0.0000000000        0.0468871996           0.3267776
         0.0385802469        0.3067915446           0.3267776
         0.0771604938        0.1464326375           0.3267776
@@ -27,7 +26,7 @@ Here below is a sample of such a data file, containing three columns.
         0.5787037037        0.2890534192           0.3267776
         0.6172839506        0.0049388337           0.3267776
         0.6558641975        0.0717549200           0.3267776
-'''
+
 
 ## Syntax
 As seen in the example above, the syntax is as follow:
