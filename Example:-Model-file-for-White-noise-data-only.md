@@ -11,8 +11,8 @@
     p  1  2055.5200  1      1     1
     p  1  2159.1399  1      1     1
     p  1  2262.5701  1      1     1
-    # hyper priors (OBSELETE)
-    # d nu(p) / d^2 nu(p) / d nu(g) / d^2 nu(g) / d delta / d^2 delta 
+    # hyper priors
+    # Extra parameters (Obselete)
     0.0000000
     0.0000000
     0.0000000
