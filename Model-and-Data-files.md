@@ -37,6 +37,8 @@ As seen in the example above, the syntax is as follow:
 # 2. Model files
 Under construction...
 
+Here, we will review two examples of files, to illustrate the setup of those files. We will then review the full list of implemented option/keywords that can be used in model files. 
+
 Example with Harvey-like profile: https://github.com/OthmanB/TAMCMC-C/wiki/Example:-Model-file-with-Harvey-like-profile
 
 Example with White noise only (simulation): https://github.com/OthmanB/TAMCMC-C/wiki/Example:-Model-file-for-White-noise-data-only
