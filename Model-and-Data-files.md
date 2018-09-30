@@ -30,7 +30,7 @@ Here below is a sample of such a data file, containing three columns.
 
 ## Syntax
 As seen in the example above, the syntax is as follow:
-* '''#''' symbol: Header lines. You can insert any comment there. Should only appear on the top of the file.
-* '''!''' symbol: Labels for the columns. Any name in latex format should be fine. This should be interpreted properly by gnu-plot for the visual rendering.
-* '''*''' symbol: Units for each column. Latex format is accepted and should be used by gnu-plot for the visual rendering.
+* ``#`` symbol: Header lines. You can insert any comment there. Should only appear on the top of the file.
+* ``!`` symbol: Labels for the columns. Any name in latex format should be fine. This should be interpreted properly by gnu-plot for the visual rendering.
+* ``*`` symbol: Units for each column. Latex format is accepted and should be used by gnu-plot for the visual rendering.
  
