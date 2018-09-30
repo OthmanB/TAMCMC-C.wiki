@@ -1,4 +1,4 @@
-# Data files
+# 1. Data files
 
 Those are expected to follow a simple ASCII format, divided in columns, with a header and optional labels and units.
 
@@ -33,3 +33,6 @@ As seen in the example above, the syntax is as follow:
 * ``#`` symbol: Header lines. You can insert any comment there. Should only appear on the top of the file.
 * ``!`` symbol: Labels for the columns. Any name in latex format should be fine. This should be interpreted properly by gnu-plot for the visual rendering.
 * ``*`` symbol: Units for each column. Latex format is accepted and should be used by gnu-plot for the visual rendering.
+
+# 2. Model files
+
