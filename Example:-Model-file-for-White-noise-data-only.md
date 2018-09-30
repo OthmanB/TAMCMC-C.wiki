@@ -45,8 +45,8 @@
      trunc_c            			Fix        20
      freq_smoothness    			bool       1                 2.0
      Asphericity_eta    			Fix_Auto   1
-     splitting_a1                        Uniform    1.400000          0.000000          5.000000
-     inclination                         Uniform    0.000000         0.000000          90.000000
+     splitting_a1                               Uniform    1.400000          0.000000          5.000000
+     inclination                                Uniform    0.000000         0.000000          90.000000
      Splitting_a3       			Fix        0
      Asymetry           			Fix        0
      Visibility_l1      			Fix        1.5
