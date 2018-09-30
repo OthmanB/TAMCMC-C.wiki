@@ -4,6 +4,7 @@ Those are expected to follow a simple ascii format, divided in columns, with a h
 
 Here below is a sample of such a data file, containing three columns.
 '''
+
 #  Simulation created using Spectra-Simulator-CPP-v2
 #  freq (microHz)  spectrum (ppm2/microHz)  model spectrum (ppm2/microHz)
 !      Frequency            Simulated PSF          Noiseless PSF
