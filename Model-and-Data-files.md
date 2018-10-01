@@ -36,7 +36,7 @@ As seen in the example above, the syntax is as follow:
 
 ## Instructions:
 * The MCMC sampler assumes that the spectrum is given in microHz. Be sure that your unit are consistent.
-* The program assumes that the frequency resolution is constant. This means that you cannot ignore some range of frequency within the fit frequency range (fmin, fmax). In other words, do not introduce wholes in the middle of your data file. This limitation is due to the possiblity of truncating the Lorentzian during the fit to (1) accelerate de analysis or (2) keep valid the Nigam Asymmetry relation (valid only near resonance) when fitting the asymmetry.
+* The program assumes that the frequency resolution is constant. This means that you cannot ignore some range of frequency within the fit frequency range (fmin, fmax). In other words, do not introduce wholes in the middle of your data file. This limitation is due to the possiblity of truncating the Lorentzian during the fit to (1) accelerate de analysis or (2) keep valid the Nigam Asymmetry relation (valid only near resonance) when fitting the asymmetry. The program uses the resolution of the spectrum to know at which position the truncated Lorentzian should be inserted in the full vector of the model.
 
 # 2. Model files
 Under construction...
