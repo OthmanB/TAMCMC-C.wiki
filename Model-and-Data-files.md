@@ -34,6 +34,10 @@ As seen in the example above, the syntax is as follow:
 * ``!`` symbol: Labels for the columns. Any name in latex format should be fine. This should be interpreted properly by gnu-plot for the visual rendering.
 * ``*`` symbol: Units for each column. Latex format is accepted and should be used by gnu-plot for the visual rendering.
 
+## Instructions:
+* The MCMC sampler assumes that the spectrum is given in microHz. Be sure that your unit are consistent.
+* The program assumes that the frequency resolution is constant. This means that you cannot ignore some range of frequency within the fit frequency range (fmin, fmax). In other words, do not introduce wholes in the middle of your data file. This limitation is due to the possiblity of truncating the Lorentzian during the fit to (1) accelerate de analysis or (2) keep valid the Nigam Asymmetry relation (valid only near resonance) when fitting the asymmetry.
+
 # 2. Model files
 Under construction...
 
