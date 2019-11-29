@@ -15,10 +15,10 @@ To summarise, here is what you need:
 **Recommended dependencies:** Cmake, GSL (optional), OpenMP (optional)
 
 ### Compiling environment
-Depending on which machine you perform the compilation, you may encounter require to edit the CMakeList.txt file in order to have the optimal performance. The current CMake configuration file is tweaked to be optimal in three environments
-  * DALMA, the NYU Abu Dhabi Supercomputer. To ensure optimal compilation, the option ```-BUILD_ON_DALMA=ON``` must be added at the execution of cmake
+Depending on which machine you perform the compilation, you may need to edit the CMakeList.txt file in order to have the optimal performance. The current CMake configuration file is tweaked to be optimal in three environments
+  * DALMA, the NYU Abu Dhabi Supercomputer. To ensure optimal compilation, the option ```-DBUILD_ON_DALMA=ON``` must be added at the execution of cmake
   * Any recent Linux distribution that has g/g++ installed. No specific option is required. This kind of environment is automatically detected.
-  * Any Mac computer with an up-to-date Xcode suite. The compilation is then made using Clang. Note that Clang **does not support** OpenMP so that program run on a single CPU. You will need to deactivate OpenMP support in that case using the cmake flag ```-WITH_OPENMP=OFF```
+  * Any Mac computer with an up-to-date Xcode suite. The compilation is then made using Clang. Note that Clang **does not support** OpenMP so that program run on a single CPU. You will need to deactivate OpenMP support in that case using the cmake flag ```-DWITH_OPENMP=OFF```
 
 
 ### Compilation instructions
